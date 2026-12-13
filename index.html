@@ -117,7 +117,16 @@ a.cond:hover,a.cond:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20
 .sg h3{font-size:21px;margin:0 0 4px}
 .sg>p{color:#bfe0e0;font-size:15px;margin:0 0 12px}
 .sg ul{list-style:none;margin:0;padding:0}
-.sg li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #ffffff1a;font-size:16px;line-height:1.35}
+.sg li{border-top:1px solid #ffffff1a;font-size:16px;line-height:1.35}
+.sg summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;cursor:pointer;list-style:none}
+.sg summary::-webkit-details-marker{display:none}
+.sg .sn{position:relative;padding-left:18px}
+.sg .sn::before{content:"";position:absolute;left:2px;top:.45em;width:6px;height:6px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);transition:transform .15s}
+.sg details[open] .sn::before{transform:rotate(45deg)}
+.sg summary:hover .sn{text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:3px}
+.sd{padding:0 0 12px 18px;font-size:15px;color:#d4ecec}
+.sd p{margin:0 0 6px}
+.sd .sl{font-size:14px;margin:0}
 .sg li a{color:#fff;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:3px}
 .sg li a:hover{text-decoration-color:var(--accent)}
 .tgs{display:flex;gap:4px;flex:none}
@@ -284,7 +293,7 @@ footer p{margin:0 0 6px}
  <div class="wrap">
   <h2>Our services</h2>
   <p class="lead">Many services are free on the NHS. Others are available privately, for example if you're not in an NHS-eligible group.</p>
-  <p class="legend"><span class="tg n">NHS</span> free for eligible patients <span class="tg p">Private</span> available for a fee. Ask us if you're not sure which applies to you.</p>
+  <p class="legend"><span class="tg n">NHS</span> free for eligible patients <span class="tg p">Private</span> available for a fee. Tap any service to find out more.</p>
   <div class="sgrid" id="svcGrid"></div>
  </div>
 </section>
@@ -402,16 +411,40 @@ const pfUrl='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFE
 const pfOpt={'Urinary tract infection':'Urinary tract infection (women aged 16 to 64)'};
 document.getElementById('conds').innerHTML=conds.map(([n,a,i])=>`<a class="cond" href="${pfUrl}${encodeURIComponent('"'+(pfOpt[n]||n)+'"')}" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${n}</h3><p>${a}</p><span class="go">Start the form →</span></a>`).join('');
 
+const NU='https://www.nhs.uk/';
 const groups=[
- ['Treat common conditions','See a pharmacist instead of waiting for a GP.',[['Pharmacy First: 7 common conditions','N','#pharmacy-first'],['Head lice treatment and advice','N']]],
- ['Contraception','Confidential, in our private consultation room.',[['Start, restart or switch the pill','N','#contraception'],['Emergency contraception (morning after pill)','NP','#contraception']]],
- ['Vaccinations','Protect yourself through the year.',[['Seasonal flu vaccination','NP'],['Other vaccinations','NP']]],
- ['Health checks and healthy living','Check-ups and support to stay well.',[['NHS Health Check','N'],['Private health check','P'],['Blood pressure monitoring','P'],['Type 2 diabetes screening','P'],['Weight management','P'],['Stop smoking service','NP']]],
- ['Help with your medicines','Get the most from the medicines you take.',[['New Medicine Service','N'],['Medication review','N'],['Inhaler technique check','NP'],['Inhaler recycling','N'],['Support after leaving hospital','N']]],
- ['Prescriptions and supplies','Making it easy to get what you need.',[['Prescription collection and delivery','N'],['Appliance dispensing','N'],['Lateral flow test collection','N'],['Consultation appointment booking','N'],['Needle and syringe exchange','N'],['Supervised consumption','N']]]
+ ['Treat common conditions','See a pharmacist instead of waiting for a GP.',[
+  ['Pharmacy First: 7 common conditions','N','#pharmacy-first','Our pharmacists can assess and treat sinusitis, sore throat, earache, infected insect bites, impetigo, shingles and urine infections in women, and supply prescription medicine if you need it. No appointment needed.',NU+'nhs-services/pharmacies/how-pharmacies-can-help/'],
+  ['Head lice treatment and advice','N','','We can show you how to check for head lice and recommend the right lotion, spray or comb for you and your family.',NU+'conditions/head-lice-and-nits/']]],
+ ['Contraception','Confidential, in our private consultation room.',[
+  ['Start, restart or switch the pill','N','#contraception','Get the contraceptive pill from a pharmacist without seeing a GP. We check your blood pressure and health, talk through your options, and supply the pill if it is right for you.',NU+'nhs-services/pharmacies/find-a-pharmacy-offering-contraceptive-pill-without-prescription/'],
+  ['Emergency contraception (morning after pill)','NP','#contraception','The morning after pill can help prevent pregnancy after sex without contraception, or if your contraception failed. It works best the sooner you take it, so come in as soon as you can.',NU+'contraception/emergency-contraception/']]],
+ ['Vaccinations','Protect yourself through the year.',[
+  ['Seasonal flu vaccination','NP','','Free on the NHS if you are 65 or over, pregnant, a carer or have certain long-term health conditions. Everyone else can have it privately. Walk in or call us to book.',NU+'vaccinations/flu-vaccine/'],
+  ['Other vaccinations','NP','','Ask us about other NHS and private vaccinations we offer, including vaccines for travel.',NU+'vaccinations/']]],
+ ['Health checks and healthy living','Check-ups and support to stay well.',[
+  ['NHS Health Check','N','','A free check-up for adults aged 40 to 74 to spot early signs of heart disease, stroke, kidney disease, diabetes and dementia, with advice on lowering your risk.',NU+'tests-and-treatments/nhs-health-check/'],
+  ['Private health check','P','','A check-up if you are not eligible for the NHS Health Check, or would like one sooner. Ask us what is included.',''],
+  ['Blood pressure monitoring','P','','High blood pressure often has no symptoms. A quick check in our consultation room tells you your reading and whether you should see your GP.',NU+'nhs-services/pharmacies/find-a-pharmacy-that-offers-free-blood-pressure-checks/'],
+  ['Type 2 diabetes screening','P','','A quick test to check your risk of type 2 diabetes, with advice on what to do next.',NU+'conditions/type-2-diabetes/'],
+  ['Weight management','P','','Friendly support and advice to help you reach and keep a healthy weight.',NU+'better-health/lose-weight/'],
+  ['Stop smoking service','NP','','Stop smoking support from our pharmacists, including nicotine replacement products and regular check-ins. You are much more likely to quit with support.',NU+'better-health/quit-smoking/']]],
+ ['Help with your medicines','Get the most from the medicines you take.',[
+  ['New Medicine Service','N','','Just started a medicine for a long-term condition such as high blood pressure or asthma? We will check in with you over a few weeks to help with any side effects or questions.',NU+'nhs-services/pharmacies/get-help-with-newly-prescribed-medicines/'],
+  ['Medication review','N','','A private chat with a pharmacist about all the medicines you take, to check they are working well together.',''],
+  ['Inhaler technique check','NP','','We check you are using your inhaler the right way, so you get the full dose and better control of your symptoms.',''],
+  ['Inhaler recycling','N','','Bring back used or unwanted inhalers and we will dispose of them safely.',''],
+  ['Support after leaving hospital','N','','If your medicines were changed while you were in hospital, we help make sure you understand the changes and get the right supply.','']]],
+ ['Prescriptions and supplies','Making it easy to get what you need.',[
+  ['Prescription collection and delivery','N','#prescriptions','We collect prescriptions from local GP practices and deliver within about 3 miles of the pharmacy.',''],
+  ['Appliance dispensing','N','','We supply items on prescription such as stoma and continence products and dressings.',''],
+  ['Lateral flow test collection','N','','Collect free COVID-19 rapid lateral flow tests if you are eligible.',NU+'nhs-services/pharmacies/find-a-pharmacy-that-offers-free-covid-19-rapid-lateral-flow-tests/'],
+  ['Consultation appointment booking','N','','Book a time to speak with a pharmacist in our private consultation room.',''],
+  ['Needle and syringe exchange','N','','A free, confidential service providing clean injecting equipment and safe disposal.',''],
+  ['Supervised consumption','N','','Confidential supervised taking of prescribed medicines, as arranged with your treatment service.','']]]
 ];
 const tag=c=>(c.includes('N')?'<span class="tg n">NHS</span>':'')+(c.includes('P')?'<span class="tg p">Private</span>':'');
-document.getElementById('svcGrid').innerHTML=groups.map(([h,d,items])=>`<div class="sg"><h3>${h}</h3><p>${d}</p><ul>${items.map(([s,c,u])=>`<li>${u?`<a href="${u}">${s}</a>`:s}<span class="tgs">${tag(c)}</span></li>`).join('')}</ul></div>`).join('');
+document.getElementById('svcGrid').innerHTML=groups.map(([h,d,items])=>`<div class="sg"><h3>${h}</h3><p>${d}</p><ul>${items.map(([s,c,u,x,n])=>`<li><details><summary><span class="sn">${s}</span><span class="tgs">${tag(c)}</span></summary><div class="sd"><p>${x}</p><p class="sl">${u?`<a href="${u}">See it on this page</a>`:''}${u&&n?' · ':''}${n?`<a href="${n}" target="_blank" rel="noopener">More on the NHS website ↗</a>`:''}</p></div></details></li>`).join('')}</ul></div>`).join('');
 
 const fac=['Wheelchair and step-free access','Private consultation room','Disabled WC','Toilet','Signing service','Multi-lingual staff'];
 document.getElementById('facilities').innerHTML=fac.map(f=>`<span>${f}</span>`).join('');
