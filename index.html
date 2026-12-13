@@ -118,6 +118,9 @@ header .btn{min-height:44px;padding:0 18px}
 .person{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
 .person b{display:block;font-size:19px}
 .person span{color:var(--soft);font-size:15px}
+.check{margin-top:20px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green2);border-radius:0 14px 14px 0;padding:16px 20px;font-size:16px}
+.check p{margin:4px 0 0}
+.check a,#feedback a{color:var(--green2);font-weight:600}
 @media(max-width:520px){.team{grid-template-columns:minmax(0,1fr)}}
 
 /* contact */
@@ -266,6 +269,7 @@ footer p{margin:0 0 6px}
     <div class="person"><b>Mr Mina Antoun</b><span>Director and pharmacist<br>GPhC registration 2074246</span></div>
    </div>
    <p style="margin-top:20px;font-size:15px;color:var(--soft)">The pharmacy is registered with the General Pharmaceutical Council (GPhC), registration number 1091659.</p>
+   <div class="check"><b>Check our registration</b><p>You can check the registration of the pharmacy, our superintendent pharmacist and the pharmacist on duty (the responsible pharmacist, whose name is displayed in the pharmacy) on the <a href="https://www.pharmacyregulation.org/registers">GPhC register</a>.</p></div>
   </div>
  </div>
 </section>
@@ -290,6 +294,22 @@ footer p{margin:0 0 6px}
   </div>
  </div>
 </section>
+
+<section class="about" id="feedback">
+ <div class="wrap two">
+  <div>
+   <h2>Feedback and concerns</h2>
+   <p class="lead">We'd love to hear what we do well and what we could do better.</p>
+   <p>To give feedback or raise a concern, speak to the pharmacist on duty, call <a href="tel:+442086786870">020 8678 6870</a> or email <a href="mailto:info@manningpharmacy.co.uk">info@manningpharmacy.co.uk</a>. We'll look into it and get back to you.</p>
+   <p>If you're not happy with our response, you can contact the <a href="https://www.pharmacyregulation.org">General Pharmaceutical Council</a>, which regulates pharmacies in Great Britain.</p>
+  </div>
+  <div id="privacy">
+   <h2>Privacy</h2>
+   <p>This website doesn't use cookies and doesn't ask for any personal information. It's hosted by GitHub Pages and uses fonts from Google Fonts. Like all websites, these services receive your device's internet address so they can deliver the pages to you.</p>
+   <p>To find out how we look after your personal and health information as a pharmacy, please ask us for our privacy notice.</p>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer>
@@ -298,7 +318,7 @@ footer p{margin:0 0 6px}
    <p><strong>S.G. Manning Pharmacy</strong> · 294 Brixton Hill, London SW2 1HT</p>
    <p>Registered with the General Pharmaceutical Council, registration number 1091659.</p>
   </div>
-  <p>© <span id="yr">2026</span> S.G. Manning Pharmacy</p>
+  <p><a href="#feedback">Feedback and concerns</a> · <a href="#privacy">Privacy</a><br>© <span id="yr">2026</span> S.G. Manning Pharmacy</p>
  </div>
 </footer>
 
