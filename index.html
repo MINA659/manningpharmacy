@@ -94,11 +94,15 @@ a.cond{color:inherit;text-decoration:none;transition:transform .15s,box-shadow .
 a.cond:hover,a.cond:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,85,96,.15)}
 .cond .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--green)}
 @media(max-width:700px){.pfhead{grid-template-columns:minmax(0,1fr)}}
+.pf.alt{background:var(--mint);border-top:1px solid var(--line)}
+.pf.alt .cond{background:var(--bg)}
+@media(min-width:1100px){.conds.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){.conds{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cond{padding:16px;border-radius:14px}.cond svg{width:34px;height:34px;margin-bottom:2px}.cond h3{font-size:17px}.cond p{font-size:14px;line-height:1.45}.cond .go{font-size:15px}.pfform{padding:20px}}
 
 /* services */
 .svc{background:var(--green);color:#fff}
 .svc .lead{color:#d4ecec}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px;align-items:start}
 .panel{background:#ffffff10;border:1px solid #ffffff26;border-radius:22px;padding:28px}
 .panel h3{font-size:24px;display:flex;align-items:center;gap:12px}
 .panel ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px}
@@ -236,7 +240,7 @@ footer p{margin:0 0 6px}
  </div>
 </section>
 
-<section class="pf" id="contraception">
+<section class="pf alt" id="contraception">
  <div class="wrap">
   <div class="pfhead">
    <div>
@@ -250,7 +254,7 @@ footer p{margin:0 0 6px}
    <div><b>Save time: fill in our form before you visit</b><p>Tap what you need below, or use this button. If you need emergency contraception, come in as soon as you can: it works best the sooner it is taken.</p></div>
    <a class="btn y" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFEiazVOOCSb7rRwJOIytV9pDp6sk3qh2mlhURTE0MlhWOFYxMVBVMURZNjc5MDQ3U1k5Si4u" target="_blank" rel="noopener">Fill in the form</a>
   </div>
-  <div class="conds">
+  <div class="conds five">
    <a class="cond" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFEiazVOOCSb7rRwJOIytV9pDp6sk3qh2mlhURTE0MlhWOFYxMVBVMURZNjc5MDQ3U1k5Si4u&rdb8eade0d0fe4b479ba160c9240323d8=%22Emergency%20contraception%20(the%20morning%20after%20pill)%22" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/></svg><h3>Emergency contraception</h3><p>The morning after pill. Come in as soon as you can.</p><span class="go">Start the form →</span></a>
    <a class="cond" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFEiazVOOCSb7rRwJOIytV9pDp6sk3qh2mlhURTE0MlhWOFYxMVBVMURZNjc5MDQ3U1k5Si4u&rdb8eade0d0fe4b479ba160c9240323d8=%22Start%20the%20pill%20for%20the%20first%20time%22" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="17" width="32" height="14" rx="7"/><path d="M24 17v14"/></svg><h3>Start the pill</h3><p>Your first contraceptive pill, without a GP appointment.</p><span class="go">Start the form →</span></a>
    <a class="cond" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFEiazVOOCSb7rRwJOIytV9pDp6sk3qh2mlhURTE0MlhWOFYxMVBVMURZNjc5MDQ3U1k5Si4u&rdb8eade0d0fe4b479ba160c9240323d8=%22Restart%20the%20pill%20after%20a%20break%22" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 24a14 14 0 1 1-4-9.9"/><path d="M38 8v8h-8"/></svg><h3>Restart the pill</h3><p>Going back on the pill after a break.</p><span class="go">Start the form →</span></a>
@@ -342,7 +346,7 @@ footer p{margin:0 0 6px}
   <div id="privacy">
    <h2>Privacy</h2>
    <p>This website doesn't use cookies and doesn't collect any personal information itself. It's hosted by GitHub Pages and uses fonts from Google Fonts. Like all websites, these services receive your device's internet address so they can deliver the pages to you.</p>
-   <p>Our Pharmacy First form runs on Microsoft Forms in our own Microsoft 365 account. Only our pharmacy team can see your answers, and we use them to prepare for your consultation.</p>
+   <p>Our Pharmacy First and contraception forms run on Microsoft Forms in our own Microsoft 365 account. Your answers are also sent to the pharmacy's secure NHSmail inbox. Only our pharmacy team can see them, and we use them to prepare for your consultation.</p>
    <p>To find out how we look after your personal and health information as a pharmacy, please ask us for our privacy notice.</p>
   </div>
  </div>
@@ -352,7 +356,7 @@ footer p{margin:0 0 6px}
 <footer>
  <div class="wrap">
   <div>
-   <p><strong>Brixton Healthcare Ltd, trading as S.G. Manning Pharmacy</strong> · 294 Brixton Hill, London SW2 1HT</p>
+   <p><strong>Brixton Healthcare Ltd, trading as S.G. Manning Pharmacy</strong> · 294 Brixton Hill, London SW2&nbsp;1HT</p>
    <p>Registered with the General Pharmaceutical Council, registration number 1091659.</p>
    <p>Brixton Healthcare Ltd is registered in England, company number 10569624. Registered office: 294 Brixton Hill, London SW2 1HT.</p>
   </div>
