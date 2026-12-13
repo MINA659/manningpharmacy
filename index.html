@@ -81,6 +81,10 @@ header .btn{min-height:44px;padding:0 18px}
 .nhs{display:inline-block;background:var(--nhs);color:#fff;font-weight:800;font-style:italic;padding:2px 10px;border-radius:4px;font-size:15px;margin-bottom:14px}
 .free{background:var(--accent);color:#14231d;border-radius:20px;padding:20px 24px;max-width:340px;font-weight:500}
 .free strong{display:block;font-size:22px;font-weight:800}
+.pfform{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:var(--green);color:#fff;border-radius:20px;padding:22px 26px;margin-bottom:28px}
+.pfform div{flex:1 1 320px}
+.pfform b{font-size:20px}
+.pfform p{margin:4px 0 0;color:#d4ecec;font-size:16px}
 .conds{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .cond{background:var(--mint);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
 .cond svg{width:44px;height:44px;color:var(--green2);margin-bottom:6px}
@@ -220,6 +224,10 @@ footer p{margin:0 0 6px}
    </div>
    <div class="free"><strong>The consultation is free.</strong>Normal NHS prescription charges apply if a medicine is supplied.</div>
   </div>
+  <div class="pfform">
+   <div><b>Save time: fill in our form before you visit</b><p>Tell us about the symptoms in a few minutes, so our pharmacist is ready when you arrive. Not for emergencies: if you are very unwell, call 999 or NHS 111.</p></div>
+   <a class="btn y" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFEiazVOOCSb7rRwJOIytV9pDp6sk3qh2mlhUQlRKUjZBODZDTTJFVDAxQk9YV0JRU1k4Qi4u" target="_blank" rel="noopener">Fill in the form</a>
+  </div>
   <div class="conds" id="conds"></div>
  </div>
 </section>
@@ -305,7 +313,8 @@ footer p{margin:0 0 6px}
   </div>
   <div id="privacy">
    <h2>Privacy</h2>
-   <p>This website doesn't use cookies and doesn't ask for any personal information. It's hosted by GitHub Pages and uses fonts from Google Fonts. Like all websites, these services receive your device's internet address so they can deliver the pages to you.</p>
+   <p>This website doesn't use cookies and doesn't collect any personal information itself. It's hosted by GitHub Pages and uses fonts from Google Fonts. Like all websites, these services receive your device's internet address so they can deliver the pages to you.</p>
+   <p>Our Pharmacy First form runs on Microsoft Forms in our own Microsoft 365 account. Only our pharmacy team can see your answers, and we use them to prepare for your consultation.</p>
    <p>To find out how we look after your personal and health information as a pharmacy, please ask us for our privacy notice.</p>
   </div>
  </div>
