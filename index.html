@@ -110,6 +110,22 @@ a.cond:hover,a.cond:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20
 .panel li::before{content:"";position:absolute;left:2px;top:16px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.panel ul{grid-template-columns:minmax(0,1fr)}}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:#d4ecec;font-size:15px;margin:0 0 28px;max-width:none}
+.legend .tg+.tg,.legend .tg:nth-of-type(2){margin-left:14px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sg{background:#ffffff10;border:1px solid #ffffff26;border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.sg h3{font-size:21px;margin:0 0 4px}
+.sg>p{color:#bfe0e0;font-size:15px;margin:0 0 12px}
+.sg ul{list-style:none;margin:0;padding:0}
+.sg li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #ffffff1a;font-size:16px;line-height:1.35}
+.sg li a{color:#fff;text-decoration:underline;text-decoration-color:#ffffff66;text-underline-offset:3px}
+.sg li a:hover{text-decoration-color:var(--accent)}
+.tgs{display:flex;gap:4px;flex:none}
+.tg{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;line-height:1.5}
+.tg.n{background:var(--nhs);color:#fff}
+.tg.p{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+@media(max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sgrid{grid-template-columns:minmax(0,1fr)}.sg{padding:20px}}
 
 /* prescriptions + visit */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
@@ -268,10 +284,8 @@ footer p{margin:0 0 6px}
  <div class="wrap">
   <h2>Our services</h2>
   <p class="lead">Many services are free on the NHS. Others are available privately, for example if you're not in an NHS-eligible group.</p>
-  <div class="cols">
-   <div class="panel"><h3><span class="nhs" style="margin:0">NHS</span> NHS services</h3><ul id="nhsList"></ul></div>
-   <div class="panel"><h3>Private services</h3><ul id="privList"></ul></div>
-  </div>
+  <p class="legend"><span class="tg n">NHS</span> free for eligible patients <span class="tg p">Private</span> available for a fee. Ask us if you're not sure which applies to you.</p>
+  <div class="sgrid" id="svcGrid"></div>
  </div>
 </section>
 
@@ -388,11 +402,16 @@ const pfUrl='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFE
 const pfOpt={'Urinary tract infection':'Urinary tract infection (women aged 16 to 64)'};
 document.getElementById('conds').innerHTML=conds.map(([n,a,i])=>`<a class="cond" href="${pfUrl}${encodeURIComponent('"'+(pfOpt[n]||n)+'"')}" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${n}</h3><p>${a}</p><span class="go">Start the form →</span></a>`).join('');
 
-const nhs=['Pharmacy First','Contraception service (the pill)','New Medicine Service','Medication review','Seasonal flu vaccination (at-risk groups)','Vaccinations','NHS Health Check','Emergency contraception','Stop smoking service','Inhaler technique service','Inhaler recycling','Post-discharge support','Appliance dispensing','Head lice management','Needle and syringe exchange','Supervised consumption','Lateral flow test collection','Prescription collection and delivery','Consultation appointment booking'];
-const priv=['Flu vaccination (if not in an at-risk group)','Vaccinations','Blood pressure monitoring','Health check','Type 2 diabetes screening','Weight management','Emergency contraception','Stop smoking service','Inhaler technique service'];
-const li=a=>a.map(s=>`<li>${s}</li>`).join('');
-document.getElementById('nhsList').innerHTML=li(nhs);
-document.getElementById('privList').innerHTML=li(priv);
+const groups=[
+ ['Treat common conditions','See a pharmacist instead of waiting for a GP.',[['Pharmacy First: 7 common conditions','N','#pharmacy-first'],['Head lice treatment and advice','N']]],
+ ['Contraception','Confidential, in our private consultation room.',[['Start, restart or switch the pill','N','#contraception'],['Emergency contraception (morning after pill)','NP','#contraception']]],
+ ['Vaccinations','Protect yourself through the year.',[['Seasonal flu vaccination','NP'],['Other vaccinations','NP']]],
+ ['Health checks and healthy living','Check-ups and support to stay well.',[['NHS Health Check','N'],['Private health check','P'],['Blood pressure monitoring','P'],['Type 2 diabetes screening','P'],['Weight management','P'],['Stop smoking service','NP']]],
+ ['Help with your medicines','Get the most from the medicines you take.',[['New Medicine Service','N'],['Medication review','N'],['Inhaler technique check','NP'],['Inhaler recycling','N'],['Support after leaving hospital','N']]],
+ ['Prescriptions and supplies','Making it easy to get what you need.',[['Prescription collection and delivery','N'],['Appliance dispensing','N'],['Lateral flow test collection','N'],['Consultation appointment booking','N'],['Needle and syringe exchange','N'],['Supervised consumption','N']]]
+];
+const tag=c=>(c.includes('N')?'<span class="tg n">NHS</span>':'')+(c.includes('P')?'<span class="tg p">Private</span>':'');
+document.getElementById('svcGrid').innerHTML=groups.map(([h,d,items])=>`<div class="sg"><h3>${h}</h3><p>${d}</p><ul>${items.map(([s,c,u])=>`<li>${u?`<a href="${u}">${s}</a>`:s}<span class="tgs">${tag(c)}</span></li>`).join('')}</ul></div>`).join('');
 
 const fac=['Wheelchair and step-free access','Private consultation room','Disabled WC','Toilet','Signing service','Multi-lingual staff'];
 document.getElementById('facilities').innerHTML=fac.map(f=>`<span>${f}</span>`).join('');
