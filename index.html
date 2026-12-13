@@ -90,6 +90,9 @@ header .btn{min-height:44px;padding:0 18px}
 .cond svg{width:44px;height:44px;color:var(--green2);margin-bottom:6px}
 .cond h3{margin:0}
 .cond p{margin:0;color:var(--soft);font-size:16px}
+a.cond{color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+a.cond:hover,a.cond:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,85,96,.15)}
+.cond .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--green)}
 @media(max-width:700px){.pfhead{grid-template-columns:minmax(0,1fr)}}
 
 /* services */
@@ -225,7 +228,7 @@ footer p{margin:0 0 6px}
    <div class="free"><strong>The consultation is free.</strong>Normal NHS prescription charges apply if a medicine is supplied.</div>
   </div>
   <div class="pfform">
-   <div><b>Save time: fill in our form before you visit</b><p>Tell us about the symptoms in a few minutes, so our pharmacist is ready when you arrive. Not for emergencies: if you are very unwell, call 999 or NHS 111.</p></div>
+   <div><b>Save time: fill in our form before you visit</b><p>Tap your condition below, or use this button. It takes a few minutes and means our pharmacist is ready when you arrive. Not for emergencies: if you are very unwell, call 999 or NHS 111.</p></div>
    <a class="btn y" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFEiazVOOCSb7rRwJOIytV9pDp6sk3qh2mlhUQlRKUjZBODZDTTJFVDAxQk9YV0JRU1k4Qi4u" target="_blank" rel="noopener">Fill in the form</a>
   </div>
   <div class="conds" id="conds"></div>
@@ -352,7 +355,9 @@ const conds=[
  ['Shingles','Adults aged 18 and over','band'],
  ['Urinary tract infection','Women aged 16 to 64','drop']
 ];
-document.getElementById('conds').innerHTML=conds.map(([n,a,i])=>`<div class="cond"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${n}</h3><p>${a}</p></div>`).join('');
+const pfUrl='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=15L5L2xMFEiazVOOCSb7rRwJOIytV9pDp6sk3qh2mlhUQlRKUjZBODZDTTJFVDAxQk9YV0JRU1k4Qi4u&rfd39cb4a31bf41999e73e405eb37206a=';
+const pfOpt={'Urinary tract infection':'Urinary tract infection (women aged 16 to 64)'};
+document.getElementById('conds').innerHTML=conds.map(([n,a,i])=>`<a class="cond" href="${pfUrl}${encodeURIComponent('"'+(pfOpt[n]||n)+'"')}" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${n}</h3><p>${a}</p><span class="go">Start the form →</span></a>`).join('');
 
 const nhs=['Pharmacy First','New Medicine Service','Medication review','Seasonal flu vaccination (at-risk groups)','Vaccinations','NHS Health Check','Emergency contraception','Stop smoking service','Inhaler technique service','Inhaler recycling','Post-discharge support','Appliance dispensing','Head lice management','Needle and syringe exchange','Supervised consumption','Lateral flow test collection','Prescription collection and delivery','Consultation appointment booking'];
 const priv=['Flu vaccination (if not in an at-risk group)','Vaccinations','Blood pressure monitoring','Health check','Type 2 diabetes screening','Weight management','Emergency contraception','Stop smoking service','Inhaler technique service'];
